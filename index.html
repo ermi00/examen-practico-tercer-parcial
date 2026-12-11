@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoPaso | Calzado deportivo sostenible</title>
+<style>
+/* ===== RNF-04: variables globales de color ===== */
+:root {
+  --color-bg: #F4F8F5;         /* 60% fondo neutro claro */
+  --color-primary: #556B2F;    /* 30% verde oliva */
+  --color-secondary: #D6E8F0;  /* 30% azul claro */
+  --color-cta: #B5541C;        /* 10% acento terracota */
+  --color-text: #1F2933;
+  --color-on-dark: #FFFFFF;
+  --color-success: #2E7D32;
+  --color-warning: #F5A623;
+  --color-danger: #C62828;
+  --color-disabled: #5F6B73;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--color-cta); outline-offset: 2px; }
+.container { width: min(1100px, 92%); margin-inline: auto; }
+
+/* ===== Encabezado ===== */
+header { background: var(--color-primary); color: var(--color-on-dark); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; flex-wrap: wrap; }
+.logo { font-size: 1.6rem; font-weight: 700; }
+.menu { display: flex; gap: 1.5rem; list-style: none; }
+.menu a:hover { text-decoration: underline; }
+.tools { display: flex; align-items: center; gap: .8rem; }
+.tools input {
+  padding: .45rem .8rem; border: 0; border-radius: 20px; width: 160px;
+  background: var(--color-bg); color: var(--color-text);
+}
+.cart { font-weight: 600; }
+
+/* ===== Hero ===== */
+.hero {
+  background: var(--color-secondary);
+  border-radius: var(--radius);
+  margin-top: 1.5rem;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; margin-bottom: .6rem; }
+.hero p { margin-bottom: 1.2rem; }
+.placeholder {
+  background: var(--color-bg);
+  border: 2px dashed var(--color-primary);
+  border-radius: var(--radius);
+  display: grid; place-items: center;
+  font-size: 3rem; color: var(--color-primary);
+}
+.hero .placeholder { aspect-ratio: 16 / 9; }
+
+/* ===== Botón principal (CTA) ===== */
+.btn {
+  display: inline-block; width: auto; cursor: pointer;
+  background: var(--color-cta); color: var(--color-on-dark);
+  border: 0; border-radius: 6px; padding: .7rem 1.4rem;
+  font: inherit; font-weight: 700;
+}
+.btn:hover { filter: brightness(.9); }
+.btn:disabled { background: var(--color-disabled); cursor: not-allowed; filter: none; }
+.card .btn { width: 100%; }
+
+/* ===== Categorías ===== */
+.categories {
+  background: var(--color-primary);
+  border-radius: var(--radius);
+  margin-top: 1.5rem; padding: .9rem;
+  display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem;
+}
+.pill {
+  background: transparent; color: var(--color-on-dark);
+  border: 2px solid var(--color-on-dark); border-radius: 30px;
+  padding: .35rem 1.1rem; font: inherit; cursor: pointer;
+}
+.pill:hover, .pill.active { background: var(--color-on-dark); color: var(--color-primary); font-weight: 700; }
+
+/* ===== Cuadrícula de productos ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem; margin: 1.5rem 0 2.5rem;
+}
+.card {
+  background: var(--color-secondary);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex; flex-direction: column; gap: .5rem;
+}
+.card .placeholder { aspect-ratio: 4 / 3; }
+.card h3 { font-size: 1.1rem; }
+.price { font-weight: 700; font-size: 1.15rem; }
+
+/* ===== RF-02 / RF-04: estado con color + texto + ícono ===== */
+.badge {
+  align-self: flex-start;
+  padding: .2rem .7rem; border-radius: 20px;
+  font-size: .85rem; font-weight: 700;
+}
+.badge.ok   { background: var(--color-success); color: var(--color-on-dark); }
+.badge.low  { background: var(--color-warning); color: var(--color-text); }
+.badge.out  { background: var(--color-danger);  color: var(--color-on-dark); }
+
+/* ===== Footer ===== */
+footer { background: var(--color-primary); color: var(--color-on-dark); text-align: center; padding: 1.2rem 0; font-size: .9rem; }
+footer a { margin: 0 .5rem; }
+footer a:hover { text-decoration: underline; }
+
+/* ===== Responsivo ===== */
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding: 1.2rem; }
+  .nav { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">🌿 EcoPaso</a>
+    <ul class="menu">
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#">Hombre</a></li>
+      <li><a href="#">Mujer</a></li>
+      <li><a href="#">Ofertas</a></li>
+    </ul>
+    <div class="tools">
+      <input type="search" placeholder="Buscar" aria-label="Buscar productos">
+      <span aria-label="Usuario">👤</span>
+      <span class="cart" aria-label="Carrito">🛒 <span id="cart-count">0</span></span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <h1>Camina ligero, cuida el planeta</h1>
+      <p>Calzado sostenible hecho de materiales 100% reciclados.</p>
+      <a href="#productos" class="btn">Comprar ahora</a>
+    </div>
+    <div class="placeholder" role="img" aria-label="Zapatilla estrella">👟</div>
+  </section>
+
+  <nav class="categories" aria-label="Categorías" id="categorias"></nav>
+
+  <section class="grid" id="productos" aria-live="polite"></section>
+</main>
+
+<footer>
+  <div class="container">
+    EcoPaso © 2026 |
+    <a href="#">Ayuda</a>|<a href="#">Contacto</a>|<a href="#">Sostenibilidad</a>|<a href="#">Términos y condiciones</a>
+  </div>
+</footer>
+
+<script>
+  // Catálogo de ejemplo. El estado se calcula a partir del stock (RF-02).
+  const UMBRAL_BAJO = 5;
+  const productos = [
+    { nombre: "EcoRunner Pro",     precio: 89.90, categoria: "Running",   stock: 24 },
+    { nombre: "EcoUrbano Casual",  precio: 74.90, categoria: "Urbano",    stock: 3  },
+    { nombre: "EcoTrail Explorer", precio: 95.00, categoria: "Trail",     stock: 12 },
+    { nombre: "EcoNiños Active",   precio: 59.90, categoria: "Niños",     stock: 0  },
+    { nombre: "EcoRunner Lite",    precio: 79.90, categoria: "Novedades", stock: 8  },
+    { nombre: "EcoUrbano Slim",    precio: 69.90, categoria: "Urbano",    stock: 15 }
+  ];
+  const categorias = ["Todos", "Running", "Urbano", "Trail", "Niños", "Novedades"];
+
+  function estado(stock) {
+    if (stock === 0)            return { clase: "out", texto: "✕ Agotado" };
+    if (stock <= UMBRAL_BAJO)   return { clase: "low", texto: "! Pocas unidades" };
+    return                             { clase: "ok",  texto: "✓ Disponible" };
+  }
+
+  const gridEl = document.getElementById("productos");
+  const catEl  = document.getElementById("categorias");
+  const countEl = document.getElementById("cart-count");
+  let carrito = 0;
+
+  function pintar(filtro) {
+    gridEl.innerHTML = "";
+    productos
+      .filter(p => filtro === "Todos" || p.categoria === filtro)
+      .forEach(p => {
+        const e = estado(p.stock);
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="placeholder" role="img" aria-label="Imagen de ${p.nombre}">👟</div>
+          <h3>${p.nombre}</h3>
+          <p class="price">$${p.precio.toFixed(2)}</p>
+          <span class="badge ${e.clase}">${e.texto}</span>
+          <button class="btn" ${p.stock === 0 ? "disabled" : ""}>
+            ${p.stock === 0 ? "Agotado" : "Comprar ahora"}
+          </button>`;
+        gridEl.appendChild(card);
+      });
+  }
+
+  categorias.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "pill" + (c === "Todos" ? " active" : "");
+    b.textContent = c;
+    b.onclick = () => {
+      catEl.querySelectorAll(".pill").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      pintar(c);
+    };
+    catEl.appendChild(b);
+  });
+
+  gridEl.addEventListener("click", ev => {
+    if (ev.target.matches(".btn:not(:disabled)")) countEl.textContent = ++carrito;
+  });
+
+  pintar("Todos");
+</script>
+</body>
+</html>
